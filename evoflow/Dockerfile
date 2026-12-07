@@ -2,7 +2,7 @@
 # events straight to ClickHouse, no Kafka or Temporal. start.sh is the boot
 # sequence from upstream's swarm stack, which Railway can't express as a
 # multi-line command.
-FROM evoapicloud/evo-flow-community:1.1.0
+FROM evoapicloud/evo-flow-community:1.2.0
 
 ENV NODE_ENV=production \
     RUN_MODE=api \

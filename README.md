@@ -2,7 +2,7 @@
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/evo-crm?referralCode=sLjDXb&utm_medium=integration&utm_source=button&utm_campaign=evo-crm)
 
-[Evo CRM Community](https://github.com/evolution-foundation/evo-crm-community) is the open-source customer service platform from the team behind Evolution API: an omnichannel inbox (WhatsApp, Instagram, Facebook, Telegram, email, SMS, website widget, API), AI agents that answer customers, contacts, pipelines, products, automations, journeys and campaigns. This template runs the full Community stack, release 1.1.0, from the official images, with a bundled Evolution API for WhatsApp and uploads in a Railway bucket.
+[Evo CRM Community](https://github.com/evolution-foundation/evo-crm-community) is the open-source customer service platform from the team behind Evolution API: an omnichannel inbox (WhatsApp, Instagram, Facebook, Telegram, email, SMS, website widget, API), AI agents that answer customers, contacts, pipelines, products, automations, journeys and campaigns. This template runs the full Community stack, release 1.2.0, from the official images, with a bundled Evolution API for WhatsApp and uploads in a Railway bucket.
 
 This is an unofficial template. It is not made, endorsed or supported by Evolution Foundation. "Evo CRM" and "Evolution API" are their trademarks and are used here only to name the software.
 
@@ -10,7 +10,7 @@ This is an unofficial template. It is not made, endorsed or supported by Evoluti
 
 Evo CRM is a set of microservices behind an nginx gateway. This template runs fifteen services and a bucket:
 
-- **Frontend**: the official `evoapicloud/evo-ai-frontend-community:1.1.0` image, the web app you log in to.
+- **Frontend**: the official `evoapicloud/evo-ai-frontend-community:1.2.0` image, the web app you log in to.
 - **Gateway**: the official `evo-crm-gateway:1.1.0` image with a small patch: it resolves service names on Railway's private network, sees real client IPs for its rate limits, and adds a `/evoflow` route so the Campaigns page can reach EvoFlow from the browser.
 - **Auth** and **Auth-Worker**: users, roles, sessions, OAuth and MFA (Rails + Sidekiq).
 - **CRM** and **CRM-Worker**: conversations, contacts, channels, pipelines, automations (Rails + Sidekiq).
@@ -56,6 +56,8 @@ Migrations run on boot: Auth first, then the CRM waits for Auth's health check b
 **Email (optional).** Without SMTP, everything works except emails (password resets, invitations by email). To send email, fill in the optional `SMTP_ADDRESS`, `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD`, `SMTP_DOMAIN` and `MAILER_SENDER_EMAIL` variables on the Auth service; Auth-Worker, CRM and CRM-Worker read them from there. Railway only allows outbound SMTP on the Pro plan.
 
 **Custom domains.** The Frontend and Gateway each have a domain. If you add your own, update the variables built from them and redeploy: `FRONTEND_URL`, `BACKEND_URL` and `CORS_ORIGINS` on Auth and CRM, the `VITE_*` variables on Frontend, `APP_URL` and `API_URL` on Processor, and `MEDIA_HOST_ALLOWLIST` on Bot-Runtime.
+
+**Upgrading to 1.2.0 and ClickHouse 26.3.** Deploys from before December 2026 run Evo 1.1.0 and ClickHouse 25.12, which is end-of-life and has CVE-2026-116366 (remote code execution without a login; here ClickHouse is reachable only on the private network). ClickHouse and EvoFlow build from this repo, so Railway offers them as updates: accept both. The other services are image-sourced: in Settings → Source, change the tag from `1.1.0` to `1.2.0` on Frontend, Auth, Auth-Worker, CRM, CRM-Worker, Core, Processor and Bot-Runtime, then deploy. The Gateway stays on `1.1.0` (there is no 1.2.0 gateway). The CRM migrates itself on boot (it drops the unused `mentions` table). ClickHouse opens existing data as is, but a 26.3 server can't be taken back to 25.12. 1.2.0 also enforces single sign-in at once: signing in again ends your other sessions immediately.
 
 **Upgrading RabbitMQ on an existing deploy.** New deploys get RabbitMQ 4.4.1. If yours was deployed earlier, it is on 4.1.8, which gets no more patches. RabbitMQ is image-sourced, so Railway shows no update notice for it: open the RabbitMQ service, Settings → Source, set the image to `rabbitmq:4.4.1-alpine` and deploy, then restart the EvoFlow service. The broker here has no volume, so it starts as a new empty node and the jump from 4.1 is safe: EvoFlow declares what it needs again. It reconnects by itself, but only one of its two broker connections comes back, so the restart gives it both. Only if you added a volume to RabbitMQ yourself: go through `rabbitmq:4.2.9-alpine` first, run `rabbitmqctl enable_feature_flag all` on it, then move to 4.4.1. RabbitMQ only supports an upgrade of existing data from 4.1 by way of 4.2.
 

@@ -16,7 +16,7 @@
         "restartPolicyMaxRetries": 10
       },
       "source": {
-        "image": "evoapicloud/evo-ai-frontend-community:1.1.0"
+        "image": "evoapicloud/evo-ai-frontend-community:1.2.0"
       },
       "networking": {
         "serviceDomains": {
@@ -141,7 +141,7 @@
         "restartPolicyMaxRetries": 10
       },
       "source": {
-        "image": "evoapicloud/evo-auth-service-community:1.1.0"
+        "image": "evoapicloud/evo-auth-service-community:1.2.0"
       },
       "networking": {
         "serviceDomains": {}
@@ -351,7 +351,7 @@
         "restartPolicyMaxRetries": 10
       },
       "source": {
-        "image": "evoapicloud/evo-auth-service-community:1.1.0"
+        "image": "evoapicloud/evo-auth-service-community:1.2.0"
       },
       "networking": {
         "serviceDomains": {}
@@ -551,7 +551,7 @@
         "restartPolicyMaxRetries": 10
       },
       "source": {
-        "image": "evoapicloud/evo-ai-crm-community:1.1.0"
+        "image": "evoapicloud/evo-ai-crm-community:1.2.0"
       },
       "networking": {
         "serviceDomains": {}
@@ -826,7 +826,7 @@
         "restartPolicyMaxRetries": 10
       },
       "source": {
-        "image": "evoapicloud/evo-ai-crm-community:1.1.0"
+        "image": "evoapicloud/evo-ai-crm-community:1.2.0"
       },
       "networking": {
         "serviceDomains": {}
@@ -1086,7 +1086,7 @@
         "restartPolicyMaxRetries": 10
       },
       "source": {
-        "image": "evoapicloud/evo-ai-core-service-community:1.1.0"
+        "image": "evoapicloud/evo-ai-core-service-community:1.2.0"
       },
       "networking": {
         "serviceDomains": {}
@@ -1201,7 +1201,7 @@
         "restartPolicyMaxRetries": 10
       },
       "source": {
-        "image": "evoapicloud/evo-ai-processor-community:1.1.0"
+        "image": "evoapicloud/evo-ai-processor-community:1.2.0"
       },
       "networking": {
         "serviceDomains": {}
@@ -1351,7 +1351,7 @@
         "restartPolicyMaxRetries": 10
       },
       "source": {
-        "image": "evoapicloud/evo-bot-runtime:1.1.0"
+        "image": "evoapicloud/evo-bot-runtime:1.2.0"
       },
       "networking": {
         "serviceDomains": {}
